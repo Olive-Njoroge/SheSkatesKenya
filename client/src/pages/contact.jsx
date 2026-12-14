@@ -1,3 +1,4 @@
+
 import {
   Mail,
   MapPin,
@@ -6,20 +7,26 @@ import {
 } from "lucide-react";
 
 export default function Contact() {
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <footer id="contact" className="bg-[#351653] text-white">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
 
-      <div className="max-w-7xl mx-auto px-6 py-20">
-
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid gap-12 md:grid-cols-2">
 
           <div>
-            <h2 className="text-4xl md:text-5xl font-extrabold">
+            <h2 className="text-4xl font-extrabold md:text-5xl">
               Let's Make
               <span className="text-[#F4D323]"> Moves.</span>
             </h2>
 
-            <p className="text-white/70 mt-6 max-w-md leading-8">
+            <p className="mt-6 max-w-md leading-8 text-white/70">
               Together, we can create a more inclusive skateboarding
               community where girls and women can thrive.
             </p>
@@ -31,10 +38,10 @@ export default function Contact() {
               <Mail className="text-[#F4D323]" />
 
               <div>
-                <p className="text-white/50 text-sm">Email</p>
+                <p className="text-sm text-white/50">Email</p>
                 <a
                   href="mailto:info@sheskateskenya.org"
-                  className="hover:text-[#F4D323] transition"
+                  className="transition hover:text-[#F4D323]"
                 >
                   Email us
                 </a>
@@ -45,7 +52,7 @@ export default function Contact() {
               <MapPin className="text-[#F4D323]" />
 
               <div>
-                <p className="text-white/50 text-sm">Location</p>
+                <p className="text-sm text-white/50">Location</p>
                 <p>Nairobi, Kenya</p>
               </div>
             </div>
@@ -54,12 +61,12 @@ export default function Contact() {
               <Camera className="text-[#F4D323]" />
 
               <div>
-                <p className="text-white/50 text-sm">Social Media</p>
+                <p className="text-sm text-white/50">Social Media</p>
                 <a
                   href="https://www.instagram.com/sheskates.kenya"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#F4D323] transition"
+                  className="transition hover:text-[#F4D323]"
                 >
                   Follow our journey
                 </a>
@@ -67,25 +74,27 @@ export default function Contact() {
             </div>
 
           </div>
-
         </div>
 
-        <div className="border-t border-white/15 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-white/15 pt-8 md:flex-row">
 
-          <p className="text-white/60 text-sm">
+          <p className="text-sm text-white/60">
             © {new Date().getFullYear()} She Skates Kenya. All rights reserved.
           </p>
 
-          <a
-            href="#home"
-            className="flex items-center gap-2 text-[#F4D323] hover:text-white transition"
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="group flex items-center gap-2 text-[#F4D323] transition hover:text-white"
           >
             Back to top
-            <ArrowUp size={18} />
-          </a>
+            <ArrowUp
+              size={18}
+              className="transition-transform duration-300 group-hover:-translate-y-1"
+            />
+          </button>
 
         </div>
-
       </div>
     </footer>
   );
