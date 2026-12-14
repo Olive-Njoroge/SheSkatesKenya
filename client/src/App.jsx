@@ -8,7 +8,7 @@ import Programs from "./pages/programs";
 import Impact from "./pages/impact";
 import Community from "./pages/community";
 import Partners from "./pages/partners";
-import GetInvolved from "./pages/getinvolved";
+import GetInvolved from "./pages/getInvolved";
 import Contact from "./pages/contact";
 import Albums from "./pages/albums";
 
