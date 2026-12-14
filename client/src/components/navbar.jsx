@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from "../assets/SheSkatesLogo.png";
+import logo from "../assets/SheSKatesLogo.png";
 
 const navLinks = [
   { label: "Home", href: "#home" },
