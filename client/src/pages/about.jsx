@@ -43,18 +43,7 @@ export default function About() {
               confidence, and positive social change.
             </p>
 
-            {/* EXPLORE BUTTON */}
-            <a
-              href="#programs"
-              className="inline-flex items-center gap-3 mt-8 px-7 py-4 bg-[#5B2A86] text-white rounded-full font-semibold hover:bg-[#351653] transition-all duration-300 group"
-            >
-              Explore What We Do
-
-              <ArrowRight
-                size={18}
-                className="group-hover:translate-x-1 transition-transform"
-              />
-            </a>
+           
           </div>
 
           {/* COMMUNITY IMAGE */}
