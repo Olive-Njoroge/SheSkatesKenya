@@ -1,113 +1,235 @@
 
+import { useState } from "react";
+
+const cloud = "https://res.cloudinary.com/drihxa6h5/image/upload/";
+
 const partners = [
   {
     name: "Skateboarding Society of Kenya",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795799747/Screenshot_2026-11-27_201530_ijhtkj.png",
+    logo: cloud + "v1795799747/Screenshot_2026-11-27_201530_ijhtkj.png",
   },
-  {
-    name: "Growing Alexandra Club",
-  },
+  { name: "Growing Alexandra Club" },
   {
     name: "Skateistan South Africa",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795800493/Screenshot_2026-11-27_202754_se41c3.png",
+    logo: cloud + "v1795800493/Screenshot_2026-11-27_202754_se41c3.png",
   },
-  {
-    name: "FCity Market",
-  },
+  { name: "FCity Market" },
   {
     name: "Uganda Skateboard Society",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795799736/Screenshot_2026-11-27_201324_bqicur.png",
+    logo: cloud + "v1795799736/Screenshot_2026-11-27_201324_bqicur.png",
   },
   {
     name: "Youthing Africa",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795800788/Screenshot_2026-11-27_203248_ngcsei.png",
+    logo: cloud + "v1795800788/Screenshot_2026-11-27_203248_ngcsei.png",
   },
   {
     name: "Mindful Minds Kenya",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795800347/Screenshot_2026-11-27_202527_gqyko7.png",
+    logo: cloud + "v1795800347/Screenshot_2026-11-27_202527_gqyko7.png",
   },
   {
     name: "The Garbage Initiative",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795800073/Screenshot_2026-11-27_202041_aatojp.png",
+    logo: cloud + "v1795800073/Screenshot_2026-11-27_202041_aatojp.png",
   },
   {
     name: "Game Changers Marketing Agency",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795801093/Screenshot_2026-11-27_203755_g3kanf.png",
+    logo: cloud + "v1795801093/Screenshot_2026-11-27_203755_g3kanf.png",
   },
   {
     name: "St. Patrick's Special School for Children with Disabilities",
-    logo: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795800957/Screenshot_2026-11-27_203539_a1ecrl.png",
+    logo: cloud + "v1795800957/Screenshot_2026-11-27_203539_a1ecrl.png",
   },
-  {
-    name: "Tumshangilie Mtoto Children's Home",
-  },
+  { name: "Tumshangilie Mtoto Children's Home" },
 ];
 
-export default function Partners() {
+const initials = (name) =>
+  name
+    .split(" ")
+    .filter((word) => word.length > 2)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+
+function PartnerSticker({ partner, index }) {
   return (
-    <section id="partners" className="py-24 px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
+    <div
+      className="partner-sticker flex w-[155px] shrink-0 flex-col items-center sm:w-[190px]"
+      style={{
+        "--tilt": index % 2 === 0 ? "-4deg" : "4deg",
+      }}
+    >
+      <div className="partner-circle flex h-[125px] w-[125px] items-center justify-center rounded-full bg-white p-5 shadow-xl sm:h-[155px] sm:w-[155px] sm:p-7">
+        {partner.logo ? (
+          <img
+            src={partner.logo}
+            alt={`${partner.name} logo`}
+            loading="lazy"
+            className="max-h-full max-w-full object-contain"
+          />
+        ) : (
+          <span className="text-center text-4xl font-black uppercase tracking-tighter text-[#351653] sm:text-5xl">
+            {initials(partner.name)}
+          </span>
+        )}
+      </div>
 
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <p className="text-[#5B2A86] uppercase tracking-widest font-bold">
-            Our Partners
-          </p>
+      <p className="mt-4 max-w-[150px] text-center text-[10px] font-bold uppercase leading-4 tracking-wider text-white/80 sm:max-w-[180px] sm:text-xs">
+        {partner.name}
+      </p>
+    </div>
+  );
+}
 
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#351653] mt-4">
-            Stronger Together.
-          </h2>
+function PartnerTrack({ items, reverse = false }) {
+  const [paused, setPaused] = useState(false);
 
-          <p className="text-gray-600 max-w-2xl mx-auto mt-6 leading-8">
-            Collaboration helps us create opportunities, build
-            connections and make skateboarding more inclusive.
+  return (
+    <div
+      className="partner-track overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setPaused(false);
+        }
+      }}
+    >
+      <div
+        className={`partner-track-inner flex w-max items-center gap-8 py-6 sm:gap-12 ${
+          reverse ? "partner-reverse" : "partner-forward"
+        }`}
+        style={{
+          animationPlayState: paused ? "paused" : "running",
+        }}
+      >
+        {[...items, ...items].map((partner, index) => (
+          <PartnerSticker
+            key={`${partner.name}-${index}`}
+            partner={partner}
+            index={index}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Partners() {
+  const firstRow = partners.slice(0, 6);
+  const secondRow = partners.slice(6);
+
+  return (
+    <section
+      id="partners"
+      className="relative isolate overflow-hidden bg-[#351653] py-20 sm:py-28"
+    >
+      <style>{`
+        @keyframes partner-forward {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @keyframes partner-reverse {
+          from {
+            transform: translateX(-50%);
+          }
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        .partner-forward {
+          animation: partner-forward 45s linear infinite;
+        }
+
+        .partner-reverse {
+          animation: partner-reverse 40s linear infinite;
+        }
+
+        .partner-circle {
+          outline: 4px solid #F4D323;
+          outline-offset: 4px;
+          transform: rotate(var(--tilt));
+          transition:
+            transform 400ms ease,
+            outline-color 400ms ease,
+            box-shadow 400ms ease;
+        }
+
+        .partner-sticker:hover .partner-circle {
+          outline-color: white;
+          transform: translateY(-8px) scale(1.08) rotate(0deg);
+          box-shadow: 0 18px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 640px) {
+          .partner-forward {
+            animation-duration: 38s;
+          }
+
+          .partner-reverse {
+            animation-duration: 34s;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .partner-forward,
+          .partner-reverse {
+            animation: none;
+          }
+
+          .partner-track {
+            overflow-x: auto;
+          }
+
+          .partner-circle {
+            transition: none;
+          }
+        }
+      `}</style>
+
+      {/* INTRODUCTION */}
+      <div className="mx-auto mb-14 max-w-7xl px-6 sm:mb-20">
+        <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
+          <div>
+            <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.3em] text-[#F4D323] sm:text-xs">
+              The People Behind The Movement
+            </p>
+
+            <h2 className="text-5xl font-black uppercase leading-[0.9] tracking-tight text-white sm:text-6xl md:text-8xl">
+              Better
+              <br />
+              <span className="text-[#F4D323]">together.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-7 text-white/70 sm:text-base sm:leading-8">
+            Every connection makes the movement stronger. We are grateful
+            to the organisations and communities helping us create more
+            opportunities for girls and young women.
           </p>
         </div>
+      </div>
 
-        {/* Partner Logo Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      {/* MOVING PARTNER WALL */}
+      <div className="space-y-5 sm:space-y-8">
+        <PartnerTrack items={firstRow} />
+        <PartnerTrack items={secondRow} reverse />
+      </div>
 
-          {partners.map((partner, index) => (
-            <div
-              key={index}
-              className="group min-h-64 flex flex-col items-center justify-center text-center p-6 rounded-3xl bg-[#FFFDF7] border border-purple-100 hover:border-[#5B2A86] hover:shadow-lg transition duration-300"
-            >
+      {/* CLOSING LINE */}
+      <div className="mx-auto mt-16 flex max-w-7xl items-center gap-4 px-6">
+        <div className="h-px flex-1 bg-white/20" />
 
-              {/* Partner Logo */}
-              <div className="w-full h-36 flex items-center justify-center mb-5">
+        <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.2em] text-[#F4D323] sm:text-xs sm:tracking-[0.25em]">
+          One community. Many connections.
+        </span>
 
-                {partner.logo ? (
-                  <img
-                    src={partner.logo}
-                    alt={`${partner.name} logo`}
-                    loading="lazy"
-                    className="max-w-full max-h-full object-contain group-hover:scale-105 transition duration-300"
-                  />
-                ) : (
-                  <div className="w-20 h-20 rounded-2xl bg-[#F4D323]/20 flex items-center justify-center">
-                    <span className="text-2xl font-bold text-[#5B2A86]">
-                      {partner.name
-                        .split(" ")
-                        .filter(Boolean)
-                        .slice(0, 2)
-                        .map((word) => word[0])
-                        .join("")}
-                    </span>
-                  </div>
-                )}
-
-              </div>
-
-              {/* Partner Name */}
-              <h3 className="font-semibold text-[#351653] text-sm md:text-base leading-6">
-                {partner.name}
-              </h3>
-
-            </div>
-          ))}
-
-        </div>
-
+        <div className="h-px flex-1 bg-white/20" />
       </div>
     </section>
   );

@@ -56,7 +56,7 @@ export default function Contact() {
               <div>
                 <p className="text-white/50 text-sm">Social Media</p>
                 <a
-                  href="https://www.instagram.com/"
+                  href="https://www.instagram.com/sheskates.kenya"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#F4D323] transition"

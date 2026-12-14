@@ -1,12 +1,13 @@
+
 import { Camera, ArrowRight } from "lucide-react";
 
-export default function Community() {
+export default function Community({ onExploreAlbums }) {
   return (
     <section id="community" className="py-24 px-6 bg-[#FFFDF7]">
       <div className="max-w-7xl mx-auto">
 
+        {/* Section heading */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-12">
-
           <div>
             <p className="text-[#5B2A86] uppercase tracking-widest font-bold">
               Our Community
@@ -25,25 +26,37 @@ export default function Community() {
           <Camera className="text-[#5B2A86] w-12 h-12 shrink-0" />
         </div>
 
-        {/* Gallery will be added here using real She Skates photos */}
+        {/* Community albums preview */}
+        <div className="rounded-3xl bg-[#351653] text-white p-10 md:p-16 text-center relative overflow-hidden">
 
-        <div className="rounded-3xl bg-[#351653] text-white p-12 text-center">
-          <Camera size={40} className="text-[#F4D323] mx-auto mb-5" />
+          <Camera
+            size={44}
+            className="text-[#F4D323] mx-auto mb-6"
+          />
 
-          <h3 className="text-2xl font-bold mb-4">
+          <p className="text-[#F4D323] uppercase tracking-[0.25em] text-sm font-bold">
             Our Story in Motion
+          </p>
+
+          <h3 className="text-3xl md:text-4xl font-extrabold mt-4">
+            Moments Worth Remembering.
           </h3>
 
-          <p className="text-white/70 max-w-xl mx-auto leading-7">
-            From skate sessions to community events, discover
-            the moments that bring our community together.
+          <p className="text-white/70 max-w-xl mx-auto leading-7 mt-5">
+            From skate sessions and road trips to community events,
+            explore the moments, places and people that make
+            She Skates Kenya what it is.
           </p>
 
-          <p className="text-[#F4D323] font-semibold mt-6">
-            Gallery coming soon
-          </p>
+          <button
+            onClick={onExploreAlbums}
+            className="mt-8 inline-flex items-center gap-3 bg-[#F4D323] text-[#351653] px-7 py-4 rounded-full font-bold hover:bg-white transition-all duration-300"
+          >
+            Explore Our Albums
+            <ArrowRight size={19} />
+          </button>
+
         </div>
-
       </div>
     </section>
   );
