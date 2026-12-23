@@ -5,8 +5,17 @@ import bananaDownhill from "../assets/BananaDownhill.jpg";
 import nakuruTrip from "../assets/Nakuru2Cover.jpg";
 import nakuruJam from "../assets/Nakuru1Cover.png";
 import mombasa from "../assets/Mombasa.png";
+import EndofYear2026 from "../assets/EndofYear2026.jpeg";
+import africanHeritage from "../assets/africanHeritage.jpg";
+import lavingtonShoot from "../assets/lavingtonShoot.jpg";
 
 const albums = [
+  {
+    title: "End of Year 2026",
+    date: "December 2026",
+    image: EndofYear2026,
+    url: "https://photos.google.com/share/AF1QipM1IlloHnwNabozGyBlbD51BHeZIkT87CGgoy605OxEzBZD_nF9Ol5qMhXHvpzhSQ?key=WlRFWEFweHRFMGJ5OHVBS3puRGFjM01MMTd3bkNR",
+  },
   {
     title: "Banana Downhill",
     date: "November 2026",
@@ -30,6 +39,18 @@ const albums = [
     date: "August 2026",
     image: mombasa,
     url: "https://photos.google.com/share/AF1QipMV6qjgydTx5eX1B-JYi8Cb6no37KF80VsH5MDhTLjSVb6IuNMyTklDtqS-d8upRw?key=bHJpdGV0TUVZM1FDS0Rma2hCR01JNEc0MWt5aG1R",
+  },
+  {
+    title: "African Heritage",
+    date: "March 2025",
+    image: africanHeritage,
+    url: "https://photos.google.com/share/AF1QipOSWjiYTY-6ikW10RwiZa8Pxbj9C7oFJ-rbS9vJ7o5U7OAFooi4OKoh7JWedjd_qw/photo/AF1QipOIiZ1FOapjEK2rtjrGT_Kc7iW2HHCaj8OenlZI?key=QzRxTmotTzVHbFoyY3lFLVI4QUNFczdwd05WZ21n",
+  },
+  {
+    title: "Lavington Shoot",
+    date: "November 2025",
+    image: lavingtonShoot,
+    url: "https://photos.google.com/share/AF1QipNQ_Z9o_h3s1TbhP0-g1KgClQ9yPwCqQm7YVlbjjTSFcZcyvtWzH4tpI1_4ablfWg?key=d1ZsNHNVbUdNNVhoY252eFk0TlRJTURZWmFPWVZ3",
   },
 ];
 
