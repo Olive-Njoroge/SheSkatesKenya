@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const slides = [
   {
     type: "image",
-    src: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795783283/WhatsApp_Image_2026-11-27_at_3.37.34_PM_2_dhhgdx.jpg",
+    src: "https://res.cloudinary.com/drihxa6h5/image/upload/v1798019005/DSC_8491_n59oqr.jpg",
     headline: "Skateboarding. Empowerment. Sisterhood.",
     subtext:
       "Empowering girls and young women in Kenya through skateboarding, mentorship, and community.",
