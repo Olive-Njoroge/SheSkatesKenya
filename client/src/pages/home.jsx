@@ -33,7 +33,7 @@ const slides = [
   },
   {
   type: "image",
-  src: "https://res.cloudinary.com/drihxa6h5/image/upload/v1795784908/Screenshot_2026-11-27_160802_wlrgtb.png",
+  src: "https://res.cloudinary.com/drihxa6h5/image/upload/v1798008428/DSCF0577_ki4tq1.jpg",
   headline: "Creativity in Every Form",
   subtext:
     "Celebrating creativity, self-expression, and the unique talents within our skateboarding community.",
